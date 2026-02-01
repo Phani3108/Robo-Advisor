@@ -1,0 +1,164 @@
+# Main Configuration File
+
+defaults:
+  # Application settings
+  app_name: "Robo-Advisor"
+  version: "0.1.0"
+  environment: "development"
+  log_level: "INFO"
+  
+  # Data settings
+  data:
+    base_dir: "data"
+    cache_dir: "${data.base_dir}/cache"
+    portfolio_dir: "${data.base_dir}/portfolio"
+    market_data_dir: "${data.base_dir}/market_data"
+    
+    # Data retention in days
+    retention_days: 365
+    
+    # Data update intervals (in minutes)
+    update_intervals:
+      stock_data: 15
+      crypto_data: 5
+      news: 30
+      portfolio: 5
+
+  # Market settings
+  markets:
+    stock:
+      exchanges: ["NSE", "BSE"]
+      default_exchange: "NSE"
+      trading_hours:
+        start: "09:15"
+        end: "15:30"
+        timezone: "Asia/Kolkata"
+    
+    crypto:
+      exchanges: ["binance", "wazirx"]
+      default_exchange: "binance"
+      trading_hours: 24/7
+
+  # API settings
+  api:
+    enabled: true
+    host: "0.0.0.0"
+    port: 8000
+    debug: true
+    cors_origins: ["*"]
+    
+  # Scheduler settings
+  scheduler:
+    timezone: "Asia/Kolkata"
+    jobs:
+      - id: "market_data_update"
+        func: "src.data.market_data:update_market_data"
+        trigger: "interval"
+        minutes: 15
+        
+      - id: "portfolio_analysis"
+        func: "src.analysis.portfolio:analyze_portfolio"
+        trigger: "interval"
+        minutes: 60
+        
+      - id: "news_update"
+        func: "src.data.news:fetch_news"
+        trigger: "interval"
+        hours: 1
+
+  # Notification settings
+  notifications:
+    email:
+      enabled: false
+      smtp_server: "smtp.gmail.com"
+      smtp_port: 587
+      sender_email: ""
+      sender_password: ""
+      
+    telegram:
+      enabled: false
+      bot_token: ""
+      chat_id: ""
+      
+    slack:
+      enabled: false
+      webhook_url: ""
+
+  # Backtesting settings
+  backtesting:
+    initial_capital: 100000  # INR
+    commission: 0.001  # 0.1%
+    slippage: 0.001  # 0.1%
+    start_date: "2023-01-01"
+    end_date: "2023-12-31"
+    
+  # Paper trading settings
+  paper_trading:
+    enabled: true
+    initial_balance: 100000  # INR
+    
+  # Live trading settings (use with caution)
+  live_trading:
+    enabled: false
+    max_trade_size: 10000  # INR
+    max_positions: 5
+    
+  # Risk management
+  risk:
+    max_position_size: 0.1  # 10% of portfolio
+    max_daily_loss: 0.02  # 2%
+    max_drawdown: 0.15  # 15%
+    stop_loss: 0.05  # 5%
+    take_profit: 0.10  # 10%
+    
+  # Strategy settings
+  strategies:
+    default: "mean_reversion"
+    available:
+      - "mean_reversion"
+      - "momentum"
+      - "breakout"
+      - "machine_learning"
+    
+    parameters:
+      mean_reversion:
+        lookback_period: 20
+        entry_zscore: 2.0
+        exit_zscore: 0.5
+        
+      momentum:
+        lookback_period: 12
+        hold_period: 1
+        
+      breakout:
+        resistance_period: 20
+        support_period: 20
+        breakout_lookback: 5
+        
+      machine_learning:
+        model_path: "models/random_forest_model.pkl"
+        features: ["rsi_14", "macd", "bollinger_upper", "bollinger_lower"]
+        
+  # Logging configuration
+  logging:
+    version: 1
+    disable_existing_loggers: false
+    formatters:
+      standard:
+        format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    handlers:
+      console:
+        class: "logging.StreamHandler"
+        level: "INFO"
+        formatter: "standard"
+        stream: "ext://sys.stdout"
+      file:
+        class: "logging.FileHandler"
+        level: "DEBUG"
+        formatter: "standard"
+        filename: "logs/robo_advisor.log"
+        encoding: "utf8"
+    root:
+      level: "INFO"
+      handlers: ["console", "file"]
+      propagate: true

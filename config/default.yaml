@@ -1,0 +1,139 @@
+# Default configuration for Robo-Advisor
+
+# General settings
+general:
+  base_currency: USD
+  timezone: UTC
+  log_level: INFO
+  log_file: logs/robo_advisor.log
+  data_dir: data/
+  reports_dir: reports/
+
+# Portfolio settings
+portfolio:
+  initial_cash: 100000.0  # Initial portfolio value in base currency
+  max_position_size: 0.1  # Max 10% of portfolio in single position
+  max_leverage: 1.0  # No leverage
+  commission: 0.001  # 0.1% commission per trade
+
+# Risk management settings
+risk:
+  max_daily_loss: 0.02  # Max 2% daily loss
+  max_drawdown: 0.15  # Max 15% drawdown
+  stop_loss: 0.05  # 5% stop loss
+  take_profit: 0.15  # 15% take profit
+  sector_limits:  # Maximum allocation per sector
+    Technology: 0.3
+    Financials: 0.2
+    Healthcare: 0.2
+    Consumer: 0.15
+    Other: 0.4
+
+# Strategy settings
+strategy:
+  name: MovingAverageCrossover
+  params:
+    short_window: 20
+    long_window: 50
+    risk_per_trade: 0.01  # Risk 1% of portfolio per trade
+
+# Data settings
+data:
+  symbols:
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - META
+    - TSLA
+    - JPM
+    - JNJ
+    - V
+    - PG
+  data_source: yfinance  # Options: yfinance, alpha_vantage, csv
+  update_frequency: 1d  # How often to update data (1d, 1h, etc.)
+  lookback_days: 365  # Number of days of historical data to fetch
+
+# Backtest settings (if applicable)
+backtest:
+  start_date: 2023-01-01
+  end_date: 2024-01-01
+  initial_cash: 100000.0
+  commission: 0.001
+
+# API keys (should be loaded from environment variables in production)
+api_keys:
+  alpha_vantage: ${ALPHA_VANTAGE_API_KEY}
+  yfinance: no_api_key_needed
+  polygon: ${POLYGON_API_KEY}
+  
+# Email notifications
+notifications:
+  enabled: false
+  email_from: your-email@gmail.com
+  email_to: your-email@gmail.com
+  smtp_server: smtp.gmail.com
+  smtp_port: 587
+  smtp_username: your-email@gmail.com
+  smtp_password: ${EMAIL_PASSWORD}  # Use environment variable
+  
+# Execution settings
+execution:
+  paper_trading: true  # Set to false for live trading
+  broker: ccxt  # Options: ccxt, interactive_brokers, zerodha, pocketbits
+  account_type: paper  # paper or live
+  
+# CCXT Exchange Configuration
+ccxt:
+  exchange_id: binance  # e.g., 'binance', 'coinbasepro', 'kraken', etc.
+  api_key: ${CCXT_API_KEY}  # Set in environment variables
+  secret: ${CCXT_API_SECRET}  # Set in environment variables
+  password: ${CCXT_PASSWORD}  # Only required for some exchanges
+  sandbox: true  # Set to false for live trading
+  
+  # Default trading parameters
+  default_symbol: BTC/USDT  # Default trading pair
+  default_quote_currency: USDT  # Default quote currency
+  
+  # Rate limiting and retry settings
+  enable_rate_limit: true  # Enable rate limiting
+  rate_limit: 1000  # Max requests per minute
+  retries: 3  # Number of retries for failed requests
+  
+  # Additional exchange-specific parameters
+  options: {}
+  
+  # WebSocket settings (if supported by the exchange)
+  ws_enabled: true
+  ws_url: null  # Will use exchange default if not specified
+  
+# Performance metrics
+performance:
+  benchmark: SPY  # Benchmark for comparison
+  risk_free_rate: 0.05  # Annual risk-free rate (5%)
+  max_drawdown_limit: 0.20  # Maximum allowed drawdown
+  
+# Logging configuration
+logging:
+  version: 1
+  disable_existing_loggers: false
+  formatters:
+    standard:
+      format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  handlers:
+    console:
+      class: logging.StreamHandler
+      level: INFO
+      formatter: standard
+      stream: ext://sys.stdout
+    file:
+      class: logging.handlers.RotatingFileHandler
+      level: DEBUG
+      formatter: standard
+      filename: logs/robo_advisor.log
+      maxBytes: 10485760  # 10MB
+      backupCount: 5
+  root:
+    level: INFO
+    handlers: [console, file]
+    propagate: true

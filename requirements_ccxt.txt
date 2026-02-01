@@ -1,0 +1,59 @@
+# Core
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<2.0.0
+matplotlib>=3.4.0,<4.0.0
+scipy>=1.7.0,<2.0.0
+
+# Data Collection & Brokers
+ccxt>=4.0.0,<5.0.0  # Unified crypto exchange trading library
+yfinance>=0.2.0,<0.3.0  # For market data
+alpha_vantage>=2.3.1,<3.0.0  # Alternative market data source
+requests>=2.26.0,<3.0.0
+beautifulsoup4>=4.10.0,<5.0.0
+lxml>=4.6.3,<5.0.0
+python-binance>=1.0.17,<2.0.0  # Binance API client
+kiteconnect>=3.9.0,<4.0.0  # Zerodha Kite Connect
+websockets>=10.0,<12.0  # Required for real-time data
+
+# Technical Analysis
+ta-lib>=0.4.24,<0.5.0  # Technical Analysis Library
+backtrader>=1.9.76.123,<2.0.0
+pandas-ta>=0.3.14b0,<1.0.0
+
+# Machine Learning & AI
+scikit-learn>=1.0.0,<2.0.0
+statsmodels>=0.13.0,<1.0.0
+tensorflow>=2.8.0,<3.0.0
+transformers>=4.15.0,<5.0.0
+sentence-transformers>=2.2.0,<3.0.0
+
+# Data Processing
+python-dotenv>=0.19.0,<1.0.0
+loguru>=0.5.3,<1.0.0
+python-dateutil>=2.8.2,<3.0.0
+pytz>=2021.3,<2024.0
+pandas-datareader>=0.10.0,<1.0.0
+
+# Web & APIs
+fastapi>=0.78.0,<1.0.0
+uvicorn>=0.17.6,<1.0.0
+python-multipart>=0.0.5,<1.0.0
+aiohttp>=3.8.0,<4.0.0  # Required by CCXT for async operations
+
+# Utils
+tqdm>=4.62.3,<5.0.0
+pyyaml>=6.0,<7.0
+tabulate>=0.8.9,<1.0.0
+colorama>=0.4.4,<1.0.0
+
+# Testing
+pytest>=7.0.0,<8.0.0
+pytest-cov>=3.0.0,<4.0.0
+pytest-asyncio>=0.18.0,<1.0.0  # For testing async code
+
+# Development
+black>=22.0.0,<23.0.0
+isort>=5.10.0,<6.0.0
+mypy>=0.910,<1.0
+flake8>=4.0.0,<5.0.0
+pre-commit>=2.17.0,<3.0.0

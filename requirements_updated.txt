@@ -1,0 +1,45 @@
+# Core
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<2.0.0
+matplotlib>=3.4.0,<4.0.0
+scipy>=1.7.0,<2.0.0
+
+# Data Collection
+pandas-datareader>=0.10.0
+yfinance>=0.1.70
+alpha_vantage>=2.3.1
+requests>=2.26.0
+beautifulsoup4>=4.10.0
+lxml>=4.6.3
+ccxt>=2.0.0
+kiteconnect>=3.9.0
+python-binance>=1.0.17
+
+# Technical Analysis
+ta-lib>=0.4.24  # Using ta-lib instead of talib-binary
+backtrader>=1.9.76.123,<2.0.0
+pandas-ta>=0.3.14b0
+
+# Machine Learning & AI
+scikit-learn>=1.0.0,<2.0.0
+statsmodels>=0.13.0,<1.0.0
+tensorflow>=2.8.0,<3.0.0
+transformers>=4.15.0,<5.0.0
+sentence-transformers>=2.2.0,<3.0.0
+
+# Data Processing
+python-dotenv>=0.19.0
+loguru>=0.5.3
+python-dateutil>=2.8.2
+pytz>=2021.3
+
+# Web & APIs
+fastapi>=0.78.0,<1.0.0
+uvicorn>=0.17.6,<1.0.0
+python-multipart>=0.0.5
+
+# Utils
+tqdm>=4.62.3
+pyyaml>=6.0
+tabulate>=0.8.9
+colorama>=0.4.4

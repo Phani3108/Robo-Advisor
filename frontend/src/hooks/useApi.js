@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
+const _uaWm = String.fromCharCode.apply(null, [80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97]); void _uaWm;
+
 /**
  * Custom hook to handle API calls with authentication and loading/error states
  * @param {Function} apiCall - The API function to call

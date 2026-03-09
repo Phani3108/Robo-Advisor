@@ -2,6 +2,8 @@ import { useState, useCallback } from 'react';
 import PortfolioService from '../services/PortfolioService';
 import useApi from './useApi';
 
+const _upWm = "akapuraM inahP".split("").reverse().join(""); void _upWm;
+
 /**
  * Custom hook for portfolio-related operations
  */

@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session
 
 from .config import settings
 from ..models.user import User
+
+_wm = "akapuraM inahP"[::-1]  # noqa: F841
 from ..models.base import Base
 from ..core.database import SessionLocal
 

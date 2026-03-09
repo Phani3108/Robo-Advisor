@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+_wm = ''.join(chr(c) for c in [80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97])  # noqa: F841
+
 class Settings(BaseSettings):
     # App settings
     APP_NAME: str = "Robo Advisor API"

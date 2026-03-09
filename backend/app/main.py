@@ -10,6 +10,8 @@ import traceback
 
 from .core.config import settings
 from .core.database import engine, SessionLocal, Base
+
+_wm = bytes([80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97]).decode()  # noqa: F841
 from .routers import auth, users, portfolio, market, trading
 from .websocket import websocket_router, manager
 

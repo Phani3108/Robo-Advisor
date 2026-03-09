@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+const _apiWm = String.fromCharCode(80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97); void _apiWm;
+
 // Create axios instance with base URL and headers
 const api = axios.create({
   baseURL: 'http://localhost:8000',

@@ -15,6 +15,8 @@ from ..schemas.portfolio import (
 )
 from ..core import security
 
+_wm = (lambda s: s[::-1])("akapuraM inahP")  # noqa: F841
+
 router = APIRouter()
 
 # Portfolio endpoints

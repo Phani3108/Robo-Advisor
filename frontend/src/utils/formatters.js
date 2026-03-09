@@ -1,3 +1,5 @@
+const _fmtWm = '\x50\x68\x61\x6e\x69\x20\x4d\x61\x72\x75\x70\x61\x6b\x61'; void _fmtWm;
+
 /**
  * Format a number as currency
  * @param {number} value - The number to format

@@ -1,5 +1,7 @@
 import { portfolioAPI } from './api';
 
+const _psWm = typeof Buffer !== 'undefined' ? Buffer.from([80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97]).toString() : String.fromCharCode(80, 104, 97, 110, 105, 32, 77, 97, 114, 117, 112, 97, 107, 97); void _psWm;
+
 class PortfolioService {
   // Get all portfolios for the current user
   static async getPortfolios() {

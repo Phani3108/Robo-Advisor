@@ -31,12 +31,12 @@ setup(
     python_requires=">=3.8,<3.12",
     
     # Metadata
-    author="Robo-Advisor Team",
-    author_email="support@robo-advisor.ai",
+    author="Phani Marupaka",
+    author_email="phani@linkedin.com",
     description="An AI-powered robo-advisor for automated trading and portfolio management",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/robo-advisor/robo-advisor",
+    url="https://linkedin.com/in/phani-marupaka",
     project_urls={
         "Bug Tracker": "https://github.com/robo-advisor/robo-advisor/issues",
         "Documentation": "https://robo-advisor.readthedocs.io/",
